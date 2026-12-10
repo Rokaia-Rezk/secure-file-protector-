@@ -53,3 +53,17 @@ def check_password_strength(password):
         label = "Very Strong"
 
     return score, label, tips
+
+# First bytes of common file types, used to give the unlocked file the right extension
+MAGIC = [(b"%PDF-", ".pdf"), (b"\x89PNG", ".png"), (b"\xff\xd8\xff", ".jpg"), (b"GIF8", ".gif")]
+
+
+def fix_name(name, data):
+    """If the real file type is known and the name has a wrong extension (e.g. .pdf11), repair it."""
+    for magic, ext in MAGIC:
+        if data.startswith(magic):
+            if name.lower().endswith(ext) or (ext == ".jpg" and name.lower().endswith(".jpeg")):
+                return name
+            stem = name.rsplit(".", 1)[0] if "." in name else name
+            return stem + ext
+    return name

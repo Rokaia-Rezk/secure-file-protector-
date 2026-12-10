@@ -9,7 +9,7 @@ import streamlit as st
 import design
 import threat_fixes
 from aes_des import ALGORITHMS, InvalidToken, decrypt_bytes, derive_bytes, encrypt_bytes
-from checks import check_password_strength, valid_email
+from checks import check_password_strength, fix_name, valid_email
 
 MAX_ATTEMPTS = 3
 LOCKOUT_SECONDS = 60
@@ -124,7 +124,7 @@ with unlock_tab:
             data = try_password(blob, attempt)
             if data is not None:
                 st.success("Access granted.")
-                st.download_button("Download original file", data, file_name=locked_file.name.removesuffix(".enc"))
+                st.download_button("Download original file", data, file_name=fix_name(locked_file.name.removesuffix(".enc"), data))
                 try:
                     st.text_area("File content", data.decode("utf-8"), height=200)
                 except UnicodeDecodeError:
