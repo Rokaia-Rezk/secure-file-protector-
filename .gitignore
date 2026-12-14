@@ -1,3 +1,6 @@
 __pycache__/
 .streamlit/secrets.toml
 *.enc
+
+lock_state.json
+security_log.txt
