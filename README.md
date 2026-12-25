@@ -2,8 +2,6 @@
 
 Password-based file protection with lockout, email alerts and a threat model. Built as a group project for the Information Security course at the Faculty of Computers and Artificial Intelligence, Damietta University.
 
-**Live demo:** <PASTE STREAMLIT LINK HERE>
-
 ## What it does
 
 - Encrypts a file with a password using AES-256-GCM (default), DES or Fernet.
